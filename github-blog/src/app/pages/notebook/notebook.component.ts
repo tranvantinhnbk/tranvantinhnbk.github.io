@@ -95,15 +95,18 @@ export class NotebookComponent implements AfterViewInit {
     const source = this.page === 'math-lesson' ? 'article' : 'coding';
     return notes.find(note => note.slug === this.slug && note.source === source);
   }
+  get groupTheoryPage() { return this.route.snapshot.data['groupTheory'] === true; }
   get mathNotes() {
-    return this.notes.filter(note => note.subject === 'Mathematics').sort((a, b) => (a.part || 0) - (b.part || 0));
+    return this.notes.filter(note => note.subject === 'Mathematics' && note.kind !== 'Practice set').sort((a, b) => (a.part || 0) - (b.part || 0));
   }
+  get practiceNotes() { return this.notes.filter(note => note.kind === 'Practice set' && note.subject === 'Mathematics'); }
   get currentPartLabel() {
     const note = this.currentNote;
     return note ? (note.part ? `Part ${note.part}` : note.title) : 'Note not found';
   }
   get previousLesson() {
     const lessons = this.mathNotes;
+    if (this.currentNote?.kind === 'Practice set') return lessons[lessons.length - 1];
     const index = lessons.findIndex(note => note.slug === this.currentNote?.slug);
     return index > 0 ? lessons[index - 1] : undefined;
   }

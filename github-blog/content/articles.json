@@ -118,5 +118,16 @@
     "summary": "Compare integer remainders, identify the kernel, and connect equal outputs to cosets before exploring normality.",
     "path": "/math/abstract-algebra/normal-subgroups-and-kernels",
     "source": "../docs/content/drafts/abstract-algebra/session-10.md"
+  },
+  {
+    "approved": true,
+    "slug": "group-theory-exercises",
+    "title": "Exercise: Group Theory — Parts 1–10",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Practice set",
+    "summary": "28 questions to review Parts 1–10, from basic operations to kernels and quotients, without solutions.",
+    "path": "/math/abstract-algebra/group-theory-exercises",
+    "source": "../docs/content/drafts/abstract-algebra/group-theory/exercises.md"
   }
 ]

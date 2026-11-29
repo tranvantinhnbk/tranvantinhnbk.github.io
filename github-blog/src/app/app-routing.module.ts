@@ -11,6 +11,7 @@ export const APP_ROUTES: Routes = [
   { path: 'notes/:slug', data: { page: 'code' }, loadComponent: () => import('./pages/notebook/notebook.component').then(m => m.NotebookComponent) },
   { path: 'math', pathMatch: 'full', title: 'Math | General Engineering', data: { page: 'math' }, loadComponent: () => import('./pages/notebook/notebook.component').then(m => m.NotebookComponent) },
   { path: 'math/abstract-algebra', pathMatch: 'full', title: 'Abstract Algebra | General Engineering', data: { page: 'algebra' }, loadComponent: () => import('./pages/notebook/notebook.component').then(m => m.NotebookComponent) },
+  { path: 'math/abstract-algebra/group-theory', pathMatch: 'full', title: 'Group Theory | General Engineering', data: { page: 'algebra', groupTheory: true }, loadComponent: () => import('./pages/notebook/notebook.component').then(m => m.NotebookComponent) },
   { path: 'math/abstract-algebra/:slug', title: 'Abstract Algebra | General Engineering', data: { page: 'math-lesson' }, loadComponent: () => import('./pages/notebook/notebook.component').then(m => m.NotebookComponent) },
   {
     path: 'profile',

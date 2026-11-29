@@ -35,6 +35,7 @@ describe('Blog URL compatibility and new Math routes', () => {
     const harness = await RouterTestingHarness.create();
     expect((await harness.navigateByUrl('/math', NotebookComponent)).page).toBe('math');
     expect((await harness.navigateByUrl('/math/abstract-algebra', NotebookComponent)).page).toBe('algebra');
+    expect((await harness.navigateByUrl('/math/abstract-algebra/group-theory', NotebookComponent)).groupTheoryPage).toBeTrue();
     const lesson = await harness.navigateByUrl('/math/abstract-algebra/sets-operations-closure', NotebookComponent);
     expect(lesson.currentNote?.source).toBe('article');
     expect(TestBed.inject(Router).url).toBe('/math/abstract-algebra/sets-operations-closure');
