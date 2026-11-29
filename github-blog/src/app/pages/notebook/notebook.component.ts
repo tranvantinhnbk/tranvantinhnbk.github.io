@@ -3,12 +3,13 @@ import { AfterViewInit, Component, DestroyRef, ElementRef, ViewChild, inject } f
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { KernelComparisonComponent } from './kernel-comparison.component';
 import { QuotientExampleComponent } from './quotient-example.component';
 import { notes, browseNotes } from './note-index';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, QuotientExampleComponent],
+  imports: [CommonModule, RouterModule, QuotientExampleComponent, KernelComparisonComponent],
   templateUrl: './notebook.component.html',
   styleUrls: ['./notebook.component.scss'],
 })
@@ -25,6 +26,7 @@ export class NotebookComponent implements AfterViewInit {
   articleHtml: SafeHtml | null = null;
   articleAfterHtml: SafeHtml | null = null;
   articleTailHtml: SafeHtml | null = null;
+  kernelExample = false;
   quotientExample = false;
   rotationExample = false;
   homomorphismExample = false;
@@ -128,6 +130,7 @@ export class NotebookComponent implements AfterViewInit {
     this.articleHtml = null;
     this.articleAfterHtml = null;
     this.articleTailHtml = null;
+    this.kernelExample = false;
     this.quotientExample = false;
     this.rotationExample = false;
     this.homomorphismExample = false;
@@ -153,10 +156,11 @@ export class NotebookComponent implements AfterViewInit {
           // Only our manifest-selected, build-generated asset reaches this boundary.
           // The builder disables raw Markdown HTML and KaTeX trust. Preserve KaTeX's
           // required layout styles and MathML, which Angular's generic sanitizer strips.
-          const marker = html.includes('<!-- ge-interactive:quotient-cosets -->') ? '<!-- ge-interactive:quotient-cosets -->' : html.includes('<!-- ge-interactive:homomorphism -->')
+          const marker = html.includes('<!-- ge-interactive:kernel-comparison -->') ? '<!-- ge-interactive:kernel-comparison -->' : html.includes('<!-- ge-interactive:quotient-cosets -->') ? '<!-- ge-interactive:quotient-cosets -->' : html.includes('<!-- ge-interactive:homomorphism -->')
             ? '<!-- ge-interactive:homomorphism -->'
             : '<!-- ge-interactive:square-rotations -->';
           const [before, after] = html.split(marker);
+          this.kernelExample = marker.includes('kernel-comparison') && after !== undefined;
           this.quotientExample = marker.includes('quotient-cosets') && after !== undefined;
           this.articleHtml = this.sanitizer.bypassSecurityTrustHtml(before);
           this.rotationExample = marker.includes('square-rotations') && after !== undefined;

@@ -9,6 +9,36 @@ const lessonUrl = '/math/abstract-algebra/sets-operations-closure';
 describe('Implemented notebook reader and responsive navigation', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter(APP_ROUTES)] }));
 
+  it('loads Part 10 with concrete kernel buckets and an optional proof', async () => {
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/math/abstract-algebra/normal-subgroups-and-kernels', NotebookComponent);
+    await page.loadNote(); harness.detectChanges();
+    const root = harness.routeNativeElement!;
+    expect(page.error).toBeFalse();
+    expect(page.previousLesson?.part).toBe(9);
+    const demo = root.querySelector('app-kernel-comparison')!;
+    expect(demo.querySelectorAll('.step').length).toBe(5);
+    const negative=Array.from(demo.querySelectorAll('.numberline button')).find(button=>button.textContent?.trim()==='-4') as HTMLButtonElement;
+    negative.click();harness.detectChanges();
+    expect(demo.querySelector('.member')?.textContent).toContain('-4 maps to 2');
+    expect(demo.querySelector('.left-points')?.textContent).toBe(demo.querySelector('.right-points')?.textContent);
+    (demo.querySelector('#shift') as HTMLButtonElement).click();harness.detectChanges();
+    expect(demo.querySelector('.compare')?.textContent).toContain('new sum 10');
+    expect(demo.querySelector('.sum')?.textContent).toContain('[2] + [2] = [1]');
+    const input=demo.querySelector('input') as HTMLInputElement;
+    input.value='1.5';input.dispatchEvent(new Event('input'));harness.detectChanges();
+    expect(demo.querySelector('[role=alert]')).not.toBeNull();
+    expect((demo.querySelector('#shift') as HTMLButtonElement).disabled).toBeTrue();
+    const proof=root.querySelector('details.kernel-proof') as HTMLDetailsElement;
+    expect(proof.open).toBeFalse();
+    proof.querySelector('summary')!.click(); expect(proof.open).toBeTrue();
+    expect(proof.textContent).toContain('Why every kernel is normal');
+    await harness.navigateByUrl('/math/abstract-algebra/quotient-groups',NotebookComponent);
+    await page.loadNote();harness.detectChanges();
+    expect(harness.routeNativeElement!.querySelector('app-kernel-comparison')).toBeNull();
+    expect(page.nextLesson?.part).toBe(10);
+  });
+
   it('loads Part 9 and keeps the quotient result when representatives change', async () => {
     const harness = await RouterTestingHarness.create();
     const page = await harness.navigateByUrl('/math/abstract-algebra/quotient-groups', NotebookComponent);
@@ -62,7 +92,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const search = root.querySelector('input[type=search]') as HTMLInputElement;
     search.value = 'subgroups'; search.dispatchEvent(new Event('input')); harness.detectChanges();
     expect(lessons.hidden).toBeFalse();
-    expect(lessons.querySelectorAll('a').length).toBe(2);
+    expect(lessons.querySelectorAll('a').length).toBe(3);
     search.value = ''; search.dispatchEvent(new Event('input')); harness.detectChanges();
     toggle.click(); harness.detectChanges();
     (root.querySelector('.section-heading a') as HTMLAnchorElement).click();
@@ -70,7 +100,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const overview = harness.routeNativeElement!;
     expect(overview.querySelector('#algebra-contents')?.textContent).toBe('Contents');
     const entries = Array.from(overview.querySelectorAll('.course-contents a'));
-    expect(entries.length).toBe(9);
+    expect(entries.length).toBe(10);
     expect(entries.every(entry => entry.textContent!.includes('TL;DR:'))).toBeTrue();
     expect(entries[0].textContent).toContain('closure');
     expect(entries[3].getAttribute('href')).toBe('/math/abstract-algebra/subgroups');
@@ -80,11 +110,11 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(entries[7].getAttribute('href')).toBe('/math/abstract-algebra/homomorphisms');
   });
 
-  it('lists Parts 1 through 9 correctly and links between the real rendered lessons', async () => {
+  it('lists Parts 1 through 10 correctly and links between the real rendered lessons', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/math/abstract-algebra', NotebookComponent);
     const secondUrl = '/math/abstract-algebra/associativity-identity-inverses';
-    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(9);
+    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(10);
     expect(harness.routeNativeElement!.textContent).toContain('Part 2');
     const first = await harness.navigateByUrl(lessonUrl, NotebookComponent);
     expect(first.nextLesson?.path).toBe(secondUrl);
@@ -300,7 +330,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(harness.routeNativeElement!.querySelector('.coset-example')).toBeNull();
   });
 
-  for (const [label, url] of [['Part 9', '/math/abstract-algebra/quotient-groups'], ['the Algebra contents', '/math/abstract-algebra']]) {
+  for (const [label, url] of [['Part 10', '/math/abstract-algebra/normal-subgroups-and-kernels'], ['the Algebra contents', '/math/abstract-algebra']]) {
   it(`adapts ${label} to exact phone, tablet, and laptop widths without horizontal overflow`, async () => {
     const harness = await RouterTestingHarness.create();
     const page = await harness.navigateByUrl(url, NotebookComponent);

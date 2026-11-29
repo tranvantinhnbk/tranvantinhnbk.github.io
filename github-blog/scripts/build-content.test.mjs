@@ -5,6 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderArticle, buildContent } from './build-content.mjs';
 
+test('renders the kernel comparison lesson with a trusted empty slot', async () => {
+  const source=await readFile(new URL('../../docs/content/drafts/abstract-algebra/session-10.md',import.meta.url),'utf8');
+  const html=renderArticle(source);
+  assert.match(html,/ge-interactive:kernel-comparison/);
+  assert.match(html,/Why every kernel is normal/);
+  assert.throws(()=>renderArticle('```interactive:kernel-comparison\ncontent\n```'),/empty top-level/);
+});
+
 test('renders the quotient lesson around a fixed slot and rejects slot content', async () => {
   const source = await readFile(new URL('../../docs/content/drafts/abstract-algebra/session-09.md', import.meta.url), 'utf8');
   const html = renderArticle(source);

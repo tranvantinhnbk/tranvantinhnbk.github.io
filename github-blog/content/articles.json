@@ -106,5 +106,17 @@
     "summary": "Treat each coset as one element and combine cosets independently of their representatives.",
     "path": "/math/abstract-algebra/quotient-groups",
     "source": "../docs/content/drafts/abstract-algebra/session-09.md"
+  },
+  {
+    "approved": true,
+    "part": 10,
+    "slug": "normal-subgroups-and-kernels",
+    "title": "Normal subgroups and kernels — same output, same coset",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra",
+    "kind": "Learning session",
+    "summary": "Compare integer remainders, identify the kernel, and connect equal outputs to cosets before exploring normality.",
+    "path": "/math/abstract-algebra/normal-subgroups-and-kernels",
+    "source": "../docs/content/drafts/abstract-algebra/session-10.md"
   }
 ]
