@@ -4,6 +4,7 @@ export interface NoteMetadata {
   subject: string;
   section?: string;
   part?: number;
+  practiceThroughPart?: number;
   kind: string;
   path: string;
   source: 'coding' | 'article';

@@ -14,6 +14,18 @@ In Part 6, we saw that the left cosets of a subgroup cover a group without overl
 
 **By the end:** prove Lagrange’s theorem from the coset facts, use it to constrain subgroup and element orders, and explain why a divisor of $|G|$ need not automatically give a subgroup.
 
+## The theorem and the meaning of index
+
+**Theorem — Lagrange.** Let $G$ be a finite group and $H\le G$. Then $|H|$ divides $|G|$. More precisely,
+
+$$
+|G|=[G:H]\,|H|,
+$$
+
+where $[G:H]$ is the number of distinct left cosets of $H$ in $G$, called the **index** of $H$ in $G$.
+
+For the square rotations in the example below, $|G|=4$, $|H|=2$, and $[G:H]=2$. The brackets $[G:H]$ count cosets; they are not division notation, though the theorem shows that for a finite group $[G:H]=|G|/|H|$.
+
 ## Count the square rotations first
 
 Let $G=\{e,r,r^2,r^3\}$ be the group of square rotations under composition, and let $H=\{e,r^2\}$.
@@ -31,18 +43,6 @@ $$
 $$
 
 The same counting argument works for any finite group and any subgroup.
-
-## The theorem and the meaning of index
-
-**Theorem — Lagrange.** Let $G$ be a finite group and $H\le G$. Then $|H|$ divides $|G|$. More precisely,
-
-$$
-|G|=[G:H]\,|H|,
-$$
-
-where $[G:H]$ is the number of distinct left cosets of $H$ in $G$, called the **index** of $H$ in $G$.
-
-For the square rotations above, $|G|=4$, $|H|=2$, and $[G:H]=2$. The brackets $[G:H]$ count cosets; they are not division notation, though the theorem shows that for a finite group $[G:H]=|G|/|H|$.
 
 ## Proof: three facts about cosets
 

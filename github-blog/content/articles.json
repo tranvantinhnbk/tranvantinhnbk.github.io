@@ -128,6 +128,19 @@
     "kind": "Practice set",
     "summary": "28 questions to review Parts 1–10, from basic operations to kernels and quotients, without solutions.",
     "path": "/math/abstract-algebra/group-theory-exercises",
-    "source": "../docs/content/drafts/abstract-algebra/group-theory/exercises.md"
+    "source": "../docs/content/drafts/abstract-algebra/group-theory/exercises.md",
+    "practiceThroughPart": 10
+  },
+  {
+    "approved": true,
+    "part": 11,
+    "slug": "isomorphisms",
+    "title": "Isomorphisms — same structure, different labels",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Learning session",
+    "summary": "Pair two groups element by element and check whether their operations follow the same pattern.",
+    "path": "/math/abstract-algebra/isomorphisms",
+    "source": "../docs/content/drafts/abstract-algebra/session-11.md"
   }
 ]

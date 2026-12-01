@@ -14,6 +14,20 @@ Part 8 sent every even integer to $0$ and every odd integer to $1$. The map igno
 
 **By the end:** explain what the elements of a quotient group are, add cosets without depending on their representatives, and state why a normal subgroup is needed in the general construction.
 
+## Definition and notation first
+
+Let $(G,\ast)$ be a group with identity $e$, and let $N$ be a normal subgroup. Normal means $gN=Ng$ for every $g\in G$; we write $N\trianglelefteq G$.
+
+**Definition — quotient group.** The quotient $G/N$ is the set of distinct cosets $gN=\{g\ast n:n\in N\}$, with operation
+
+$$
+(aN)\ast(bN)=(a\ast b)N.
+$$
+
+Each element of $G/N$ is a whole coset. Its identity is $N=eN$, and the inverse of $aN$ is $a^{-1}N$. Normality makes the operation independent of the representatives chosen. For additive groups, write $(a+N)+(b+N)=(a+b)+N$ instead.
+
+We will make this concrete with the even and odd cosets, then explain why the definition works.
+
 ## Start with the two familiar cosets
 
 Work in $(\mathbb Z,+)$ and let $H=2\mathbb Z$. Part 6 gave us exactly two distinct cosets:

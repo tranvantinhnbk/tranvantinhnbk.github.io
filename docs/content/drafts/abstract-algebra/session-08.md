@@ -26,6 +26,8 @@ $$
 
 On the left, combine $a$ and $b$ in $G$, then map the result to $K$. On the right, map $a$ and $b$ separately, then combine their images in $K$. Both sides are elements of $K$, so we can ask whether they are equal.
 
+**Definition — Key distinction.** A homomorphism need not be bijective: different inputs may have the same output, and some target elements may never be reached. If a homomorphism is also bijective, it is called an **isomorphism**. Both preserve the operation; bijectivity is the extra requirement for an isomorphism.
+
 ## See the two sets and the three mappings
 
 Use $G=(\mathbb Z,+)$ and $K=(\{0,1\},+\bmod 2)$. Define $f(n)=n\bmod 2$, taking the remainder in $\{0,1\}$. Here $\ast$ means ordinary addition in $G$ and addition modulo $2$ in $K$.

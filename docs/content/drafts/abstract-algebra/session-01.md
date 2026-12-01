@@ -14,7 +14,7 @@ Choose the objects. Define how to combine them. Then ask whether the result stay
 
 ## Sets: which objects?
 
-A set specifies the objects under discussion. The integers form the set
+**Definition — Set.** A set is a collection of distinct objects, called its elements, with specified membership. The integers form the set
 
 $$
 \mathbb{Z}=\{\ldots,-2,-1,0,1,2,\ldots\}.

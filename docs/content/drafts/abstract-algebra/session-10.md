@@ -14,6 +14,20 @@ Part 9 treated whole cosets as elements of a quotient group. We needed its opera
 
 **By the end:** recognize normality, explain why every kernel is a normal subgroup, and show that two inputs have the same image exactly when they lie in the same kernel coset.
 
+## Definitions and notation first
+
+Let $G$ and $K$ be groups. Their identities are $e_G$ and $e_K$; these are the elements that do nothing under their respective operations.
+
+**Definition — normal subgroup.** A subgroup $N\le G$ is normal if $gN=Ng$ for every $g\in G$. The symbol $\le$ means subgroup; $N\trianglelefteq G$ means normal subgroup. Here $gN$ and $Ng$ are sets, not individual products.
+
+**Definition — kernel.** For a group homomorphism $f:G\to K$,
+
+$$
+\ker(f)=\{x\in G:f(x)=e_K\}.
+$$
+
+The kernel is the set of inputs mapped to the target identity. It is always a normal subgroup of the source group $G$. The visual example comes next; the general proof is available under Go deeper.
+
 ## Return to a familiar map
 
 Let $f:(\mathbb Z,+)\to(\{0,1\},+\bmod 2)$ be $f(n)=n\bmod 2$.

@@ -106,7 +106,7 @@ export class NotebookComponent implements AfterViewInit {
   }
   get previousLesson() {
     const lessons = this.mathNotes;
-    if (this.currentNote?.kind === 'Practice set') return lessons[lessons.length - 1];
+    if (this.currentNote?.kind === 'Practice set') return lessons.find(note => note.part === this.currentNote?.practiceThroughPart);
     const index = lessons.findIndex(note => note.slug === this.currentNote?.slug);
     return index > 0 ? lessons[index - 1] : undefined;
   }
