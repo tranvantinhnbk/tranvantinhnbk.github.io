@@ -1,9 +1,10 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
 import { MatSort, MatSortModule, Sort } from '@angular/material/sort';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
 import { RouterModule } from '@angular/router';
-import { TagComponent } from 'src/app/shared/tag/tag.component';
+import { TagComponent } from '../../../shared/tag/tag.component';
 
 const problems: { no: number; title: string, level?: string }[] = [
   { no: 1, title: "Two Sum", level: "Easy"},
@@ -58,6 +59,7 @@ const problems: { no: number; title: string, level?: string }[] = [
   { no: 50, title: "Contains Duplicate" },
 ];
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-leetcode',
   standalone: true,
   imports: [

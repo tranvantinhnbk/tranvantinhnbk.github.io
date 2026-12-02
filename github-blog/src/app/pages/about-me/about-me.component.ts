@@ -1,9 +1,11 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { Component } from '@angular/core';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import {MatButtonModule} from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-about-me',
   standalone: true,
   imports: [PdfViewerModule, MatButtonModule],

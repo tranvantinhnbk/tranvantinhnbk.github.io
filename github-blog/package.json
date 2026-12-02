@@ -18,27 +18,27 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "21.2.26",
-    "@angular/common": "21.2.26",
-    "@angular/compiler": "21.2.26",
-    "@angular/core": "21.2.26",
-    "@angular/forms": "21.2.26",
-    "@angular/material": "21.2.14",
-    "@angular/platform-browser": "21.2.26",
-    "@angular/platform-browser-dynamic": "21.2.26",
-    "@angular/router": "21.2.26",
+    "@angular/animations": "22.3.2",
+    "@angular/common": "22.3.2",
+    "@angular/compiler": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/forms": "22.3.2",
+    "@angular/material": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@angular/platform-browser-dynamic": "22.3.2",
+    "@angular/router": "22.3.2",
     "@tensorflow/tfjs": "^4.22.0",
     "ng2-pdf-viewer": "10.4.0",
     "ngx-highlight-js": "21.0.0",
     "rxjs": "~7.8.2",
     "tslib": "^2.9.1",
     "zone.js": "0.16.3",
-    "@angular/cdk": "21.2.14"
+    "@angular/cdk": "22.3.2"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "21.2.31",
-    "@angular/cli": "21.2.31",
-    "@angular/compiler-cli": "21.2.26",
+    "@angular-devkit/build-angular": "22.3.0",
+    "@angular/cli": "22.3.0",
+    "@angular/compiler-cli": "22.3.2",
     "@types/jasmine": "~4.3.6",
     "jasmine-core": "~4.6.1",
     "karma": "~6.4.4",
@@ -48,7 +48,7 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "katex": "0.19.1",
     "markdown-it": "15.0.3",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "packageManager": "bun@1.4.5",
   "overrides": {
@@ -56,6 +56,8 @@
     "minimatch@^10.1.1": "11.0.9",
     "minimatch@^10.0.3": "11.0.9",
     "minimatch@^10.2.2": "11.0.9",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "terser": "5.51.4",
+    "http-proxy-middleware@4.2.1": "4.2.2"
   }
 }

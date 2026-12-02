@@ -1,3 +1,4 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 // The source code from: https://medium.com/@tarik.nzl/creating-a-canvas-component-with-free-hand-drawing-with-rxjs-and-angular-61279f577415
 import { CommonModule } from '@angular/common';
 import {
@@ -14,6 +15,7 @@ import * as tf from '@tensorflow/tfjs';
 
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-canvas',
   templateUrl: './canvas.component.html',
   styleUrls: ['./canvas.component.scss'],

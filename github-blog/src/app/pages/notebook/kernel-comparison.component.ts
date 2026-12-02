@@ -1,7 +1,9 @@
+import { ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-kernel-comparison', standalone: true, imports: [CommonModule],
   templateUrl: './kernel-comparison.component.html',
   styleUrls: ['./kernel-comparison.component.scss'],

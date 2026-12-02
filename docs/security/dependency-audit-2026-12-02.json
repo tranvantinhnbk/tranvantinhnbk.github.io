@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "baselineCommit": "9866566",
+  "failedRun": "https://github.com/tranvantinhnbk/tranvantinhnbk.github.io/actions/runs/46677640447",
+  "lockfileSha256": "e9bb6c4a30abbb7a93f1d45183ebc60f18503a240feb2aefe58a5a11c06838a3",
+  "bunVersion": "1.4.5",
+  "fullAudit": {},
+  "productionAudit": {},
+  "fullPackagesChecked": 850,
+  "productionPackagesChecked": 122,
+  "knownVulnerabilitiesReturned": 0,
+  "validation": {
+    "frozenInstall": "passed",
+    "contentTests": 9,
+    "routeTests": 5,
+    "readerTests": 21,
+    "productionBuild": "passed",
+    "developmentServer": "compiled; direct entry HTTP 200; article rendered in isolated Chrome"
+  },
+  "remoteCIReRun": false
+}
