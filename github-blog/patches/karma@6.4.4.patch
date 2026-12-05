@@ -1,0 +1,71 @@
+diff --git a/lib/completion.js b/lib/completion.js
+index eb058527cd156141995ed062496f991cac34cbed..d8e8db0b1c02883c882c101cc44f24c40eb5b0e6 100644
+--- a/lib/completion.js
++++ b/lib/completion.js
+@@ -1,6 +1,6 @@
+ 'use strict'
+ 
+-const glob = require('glob')
++const glob = (pattern, options, callback) => require('glob').glob(pattern, options).then(files => callback(null, files), callback)
+ 
+ const CUSTOM = ['']
+ const BOOLEAN = false
+diff --git a/lib/file-list.js b/lib/file-list.js
+index b4ec01d29edf7a77b837b098a57a4a7189482f51..e99e5190de5c0bb4228d257106f20c551f5c1911 100644
+--- a/lib/file-list.js
++++ b/lib/file-list.js
+@@ -2,7 +2,7 @@
+ 
+ const { promisify } = require('util')
+ const mm = require('minimatch')
+-const Glob = require('glob').Glob
++const { globSync } = require('glob')
+ const fs = require('graceful-fs')
+ const statAsync = promisify(fs.stat.bind(fs))
+ const pathLib = require('path')
+@@ -68,10 +68,11 @@ class FileList {
+           return
+         }
+ 
+-        const mg = new Glob(pathLib.normalize(pattern), { cwd: '/', follow: true, nodir: true, sync: true })
++        const matches = globSync(pathLib.normalize(pattern), { cwd: '/', follow: true, nodir: true, stat: true, withFileTypes: true })
+ 
+-        const files = mg.found
+-          .filter((path) => {
++        const files = matches
++          .filter((entry) => {
++            const path = entry.fullpath()
+             if (this._findExcluded(path)) {
+               log.debug(`Excluded file "${path}"`)
+               return false
+@@ -82,7 +83,7 @@ class FileList {
+               return true
+             }
+           })
+-          .map((path) => new File(path, mg.statCache[path].mtime, nocache, type, isBinary))
++          .map((entry) => new File(entry.fullpath(), entry.mtime, nocache, type, isBinary))
+ 
+         if (nocache) {
+           log.debug(`Not preprocessing "${pattern}" due to nocache`)
+@@ -92,7 +93,7 @@ class FileList {
+ 
+         this.buckets.set(pattern, files)
+ 
+-        if (_.isEmpty(mg.found)) {
++        if (_.isEmpty(matches)) {
+           log.warn(`Pattern "${pattern}" does not match any file.`)
+         } else if (_.isEmpty(files)) {
+           log.warn(`All files matched by "${pattern}" were excluded or matched by prior matchers.`)
+diff --git a/lib/init.js b/lib/init.js
+index f55f94e949891e3126a9e73170fa45de2fb3487e..58caa5e6417d93237d7ae343adc72282391f0871 100755
+--- a/lib/init.js
++++ b/lib/init.js
+@@ -60,7 +60,7 @@ function installPackage (pkgName) {
+ }
+ 
+ function validatePattern (pattern) {
+-  if (!glob.sync(pattern).length) {
++  if (!glob.globSync(pattern).length) {
+     log.warn('There is no file matching this pattern.\n')
+   }
+ }

@@ -39,6 +39,8 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Audit locked dependencies
         run: bun audit
+      - name: Check patched test tooling
+        run: bun run test:tooling
       - name: Check approved content rendering
         run: bun run test:content
       - name: Check existing and new routes

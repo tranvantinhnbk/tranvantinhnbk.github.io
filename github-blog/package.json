@@ -13,6 +13,7 @@
     "prewatch": "bun run content:build",
     "pretest": "bun run content:build",
     "test:content": "bun test ./scripts/build-content.test.mjs",
+    "test:tooling": "bun test ./scripts/tooling-compatibility.test.mjs",
     "test:routes": "bun run content:build && bun ./node_modules/@angular/cli/bin/ng.js test --karma-config karma.conf.cjs --watch=false --browsers=ChromeHeadless --include=src/app/routing-compatibility.spec.ts",
     "test:ui": "bun run content:build && bun ./node_modules/@angular/cli/bin/ng.js test --karma-config karma.conf.cjs --watch=false --browsers=ChromeHeadless --include=src/app/notebook-ui.spec.ts"
   },
@@ -52,12 +53,16 @@
   },
   "packageManager": "bun@1.4.5",
   "overrides": {
-    "glob@^13.0.0": "14.0.6",
     "minimatch@^10.1.1": "11.0.9",
     "minimatch@^10.0.3": "11.0.9",
     "minimatch@^10.2.2": "11.0.9",
     "uuid": "11.1.1",
     "terser": "5.51.4",
-    "http-proxy-middleware@4.2.1": "4.2.2"
+    "http-proxy-middleware@4.2.1": "4.2.2",
+    "glob": "14.0.6"
+  },
+  "patchedDependencies": {
+    "karma@6.4.4": "patches/karma@6.4.4.patch",
+    "rimraf@3.0.2": "patches/rimraf@3.0.2.patch"
   }
 }
