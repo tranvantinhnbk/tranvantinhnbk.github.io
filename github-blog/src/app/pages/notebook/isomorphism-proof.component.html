@@ -1,0 +1,15 @@
+<div class="proof-reader" *ngIf="proof as p">
+  <div class="proof-io">
+    <section class="proof-box" aria-labelledby="proof-input"><p class="proof-eyebrow">Input · what we are given</p><h2 id="proof-input">Two groups and a map.</h2><div class="ge-article" [innerHTML]="p.input"></div></section>
+    <section class="proof-box proof-output" aria-labelledby="proof-output"><p class="proof-eyebrow">Output · what we must prove</p><h2 id="proof-output">An isomorphism.</h2><div class="ge-article" [innerHTML]="p.output"></div></section>
+  </div>
+  <details class="proof-known"><summary>Known facts that make these two groups valid</summary><div class="ge-article" [innerHTML]="p.known"></div></details>
+  <section class="proof-construction" aria-labelledby="proof-construction"><p class="proof-eyebrow">Construction · the map we will check</p><h2 id="proof-construction">Give each coset its output.</h2><div class="ge-article" [innerHTML]="p.construction"></div></section>
+  <section aria-labelledby="proof-heading"><p class="proof-eyebrow">Proof · four checks, one at a time</p><h2 id="proof-heading">Why does Φ work?</h2>
+    <nav class="proof-steps" aria-label="Proof steps"><button *ngFor="let step of p.steps; let i = index" type="button" (click)="select(i)" [attr.aria-current]="index === i ? 'step' : null"><small>CHECK {{ i + 1 }}</small>{{ step.title }}</button></nav>
+    <div class="proof-card"><div class="proof-head"><p class="proof-eyebrow">Check {{ index + 1 }} of 4</p><h3>{{ p.steps[index].title }}</h3><p>{{ goals[index] }}</p></div><div class="proof-body"><div class="ge-article proof-reasons" [innerHTML]="p.steps[index].html"></div><label class="proof-toggle"><input type="checkbox" [checked]="showExample" (change)="showExample = $any($event.target).checked"> Show the same step with remainders modulo 3</label><aside *ngIf="showExample" class="proof-example"><div class="ge-article" [innerHTML]="p.steps[index].example"></div></aside></div></div>
+    <div class="proof-controls"><button type="button" (click)="select(index - 1)" [disabled]="index === 0">← Previous</button><span role="status" aria-live="polite">Reading check {{ index + 1 }} of 4: {{ p.steps[index].title }}</span><button type="button" (click)="select(index + 1)" [disabled]="index === 3">Next check →</button></div>
+    <p class="proof-caption">You can revisit any step. The highlight marks your reading position.</p>
+  </section>
+  <section *ngIf="index === 3" class="proof-conclusion" aria-labelledby="proof-conclusion"><p class="proof-eyebrow">Conclusion</p><h2 id="proof-conclusion">Φ is an isomorphism.</h2><div class="ge-article" [innerHTML]="p.conclusion"></div></section>
+</div>

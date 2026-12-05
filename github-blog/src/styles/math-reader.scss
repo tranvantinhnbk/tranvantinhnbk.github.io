@@ -24,3 +24,23 @@
   .math-hint p { font-size: 16px; margin-bottom: 0; }
   @media (max-width: 620px) { font-size: 17px; h2 { font-size: 25px; } .math-callout { padding: 18px; } .katex { font-size: 1.05em; } }
 }
+
+// Trusted generated proof sections are rendered inside the fixed proof component.
+.proof-reader .ge-article {
+  font-size: 16px;
+  .math-callout { padding: 12px; margin: 15px 0; }
+  .math-equation { padding: 12px 4px; }
+  p .katex { display: inline; max-width: none; overflow: visible; white-space: normal; vertical-align: baseline; }
+}
+.proof-reader .proof-reasons h3 {
+  font: 600 12px/1.5 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #426a58;
+  border-top: 1px solid #d8e1d9;
+  padding-top: 16px;
+  margin: 20px 0 10px;
+}
+.proof-reader .proof-reasons h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.proof-reader .proof-box .math-callout { border: 0; background: transparent; padding: 0; margin: 18px 0 10px; }

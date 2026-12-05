@@ -6,12 +6,13 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { KernelComparisonComponent } from './kernel-comparison.component';
 import { QuotientExampleComponent } from './quotient-example.component';
+import { IsomorphismProofComponent, parseProofArticle, ProofContent } from './isomorphism-proof.component';
 import { notes, browseNotes } from './note-index';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
-  imports: [CommonModule, RouterModule, QuotientExampleComponent, KernelComparisonComponent],
+  imports: [CommonModule, RouterModule, QuotientExampleComponent, KernelComparisonComponent, IsomorphismProofComponent],
   templateUrl: './notebook.component.html',
   styleUrls: ['./notebook.component.scss'],
 })
@@ -28,6 +29,7 @@ export class NotebookComponent implements AfterViewInit {
   articleHtml: SafeHtml | null = null;
   articleAfterHtml: SafeHtml | null = null;
   articleTailHtml: SafeHtml | null = null;
+  proofContent: ProofContent | null = null;
   kernelExample = false;
   quotientExample = false;
   rotationExample = false;
@@ -135,6 +137,7 @@ export class NotebookComponent implements AfterViewInit {
     this.articleHtml = null;
     this.articleAfterHtml = null;
     this.articleTailHtml = null;
+    this.proofContent = null;
     this.kernelExample = false;
     this.quotientExample = false;
     this.rotationExample = false;
@@ -161,7 +164,7 @@ export class NotebookComponent implements AfterViewInit {
           // Only our manifest-selected, build-generated asset reaches this boundary.
           // The builder disables raw Markdown HTML and KaTeX trust. Preserve KaTeX's
           // required layout styles and MathML, which Angular's generic sanitizer strips.
-          const marker = html.includes('<!-- ge-interactive:kernel-comparison -->') ? '<!-- ge-interactive:kernel-comparison -->' : html.includes('<!-- ge-interactive:quotient-cosets -->') ? '<!-- ge-interactive:quotient-cosets -->' : html.includes('<!-- ge-interactive:homomorphism -->')
+          const marker = html.includes('<!-- ge-interactive:first-isomorphism -->') ? '<!-- ge-interactive:first-isomorphism -->' : html.includes('<!-- ge-interactive:kernel-comparison -->') ? '<!-- ge-interactive:kernel-comparison -->' : html.includes('<!-- ge-interactive:quotient-cosets -->') ? '<!-- ge-interactive:quotient-cosets -->' : html.includes('<!-- ge-interactive:homomorphism -->')
             ? '<!-- ge-interactive:homomorphism -->'
             : '<!-- ge-interactive:square-rotations -->';
           const [before, after] = html.split(marker);
@@ -170,7 +173,9 @@ export class NotebookComponent implements AfterViewInit {
           this.articleHtml = this.sanitizer.bypassSecurityTrustHtml(before);
           this.rotationExample = marker.includes('square-rotations') && after !== undefined;
           this.homomorphismExample = marker.includes('homomorphism') && after !== undefined;
-          if (this.homomorphismExample && after !== undefined) {
+          if (marker.includes('first-isomorphism') && after !== undefined) {
+            this.proofContent = parseProofArticle(after, value => this.sanitizer.bypassSecurityTrustHtml(value));
+          } else if (this.homomorphismExample && after !== undefined) {
             const [middle, tail] = after.split('<!-- ge-interactive:parity-cosets -->');
             this.articleAfterHtml = this.sanitizer.bypassSecurityTrustHtml(middle);
             this.parityCosetsExample = tail !== undefined;

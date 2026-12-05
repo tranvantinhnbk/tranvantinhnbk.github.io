@@ -5,6 +5,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { renderArticle, buildContent } from './build-content.mjs';
 
+test('renders the reviewed first isomorphism proof sections and rejects nonempty slots', async () => {
+  const source=await readFile(new URL('../../docs/content/drafts/abstract-algebra/session-12.md',import.meta.url),'utf8');
+  const html=renderArticle(source);
+  assert.match(html,/ge-interactive:first-isomorphism/);
+  for(const title of ['Input','Output','Known facts','Construction','Well defined','Homomorphism','One-to-one','Onto','Conclusion']) assert.ok(html.includes(`<h2>${title}</h2>`));
+  assert.match(html, /<math/);
+  assert.throws(()=>renderArticle('```interactive:first-isomorphism\ncontent\n```'),/empty top-level/);
+});
+
 test('renders the kernel comparison lesson with a trusted empty slot', async () => {
   const source=await readFile(new URL('../../docs/content/drafts/abstract-algebra/session-10.md',import.meta.url),'utf8');
   const html=renderArticle(source);

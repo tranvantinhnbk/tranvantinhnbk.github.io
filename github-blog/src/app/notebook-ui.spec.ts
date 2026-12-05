@@ -9,6 +9,51 @@ const lessonUrl = '/math/abstract-algebra/sets-operations-closure';
 describe('Implemented notebook reader and responsive navigation', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter(APP_ROUTES)] }));
 
+  it('renders Part 12 input/output and walks the four proof checks using real typeset content', async () => {
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/math/abstract-algebra/first-isomorphism-theorem',NotebookComponent);
+    await page.loadNote();harness.detectChanges();
+    const root=harness.routeNativeElement!;
+    expect(page.error).toBeFalse();
+    const proof=root.querySelector('app-isomorphism-proof')!;
+    expect(proof.querySelectorAll('.proof-io .proof-box').length).toBe(2);
+    expect(proof.querySelector('.proof-construction math')).not.toBeNull();
+    const steps=Array.from(proof.querySelectorAll('.proof-steps button')) as HTMLButtonElement[];
+    expect(steps.length).toBe(4);
+    expect(steps[0].getAttribute('aria-current')).toBe('step');
+    const controls=proof.querySelectorAll('.proof-controls button') as NodeListOf<HTMLButtonElement>;
+    expect(controls[0].disabled).toBeTrue();
+    controls[1].click();harness.detectChanges();
+    expect(steps[1].getAttribute('aria-current')).toBe('step');
+    expect(proof.querySelector('.proof-reasons math')).not.toBeNull();
+    (proof.querySelector('.proof-toggle input') as HTMLInputElement).click();harness.detectChanges();
+    expect(proof.querySelector('.proof-example')?.textContent).toContain('Both routes agree');
+    steps[2].click();harness.detectChanges();
+    expect(proof.querySelector('.proof-reasons')?.textContent).toContain('not claiming');
+    expect(proof.querySelector('.proof-conclusion')).toBeNull();
+    steps[3].click();harness.detectChanges();
+    expect(proof.querySelector('.proof-conclusion')?.textContent).toContain('isomorphism');
+    expect(controls[1].disabled).toBeTrue();
+    expect(page.previousLesson?.part).toBe(11);
+    await harness.navigateByUrl('/math/abstract-algebra/isomorphisms',NotebookComponent);
+    await page.loadNote();harness.detectChanges();
+    expect(harness.routeNativeElement!.querySelector('app-isomorphism-proof')).toBeNull();
+    await harness.navigateByUrl('/math/abstract-algebra/first-isomorphism-theorem',NotebookComponent);
+    await page.loadNote();harness.detectChanges();
+    expect(harness.routeNativeElement!.querySelector('.proof-steps button')?.getAttribute('aria-current')).toBe('step');
+    expect(harness.routeNativeElement!.querySelector('.proof-example')).toBeNull();
+  });
+
+  it('fails clearly when a generated proof response has missing required sections', async () => {
+    spyOn(window,'fetch').and.resolveTo(new Response('<!-- ge-article:first-isomorphism-theorem -->\n<div class="ge-article"></div><!-- ge-interactive:first-isomorphism --><div class="ge-article"><h2>Input</h2><p>Incomplete</p></div>'));
+    const harness=await RouterTestingHarness.create();
+    const page=await harness.navigateByUrl('/math/abstract-algebra/first-isomorphism-theorem',NotebookComponent);
+    await page.loadNote();harness.detectChanges();
+    expect(page.error).toBeTrue();
+    expect(harness.routeNativeElement!.querySelector('app-isomorphism-proof')).toBeNull();
+    expect(harness.routeNativeElement!.querySelector('[role=alert]')).not.toBeNull();
+  });
+
   it('renders Part 11 with both isomorphism examples and preserves the Parts 1–10 checkpoint', async () => {
     const harness=await RouterTestingHarness.create();
     const page=await harness.navigateByUrl('/math/abstract-algebra/isomorphisms',NotebookComponent);
@@ -21,7 +66,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(root.textContent).toContain('The codomain matters');
     expect(root.textContent).toContain('The operation must match too');
     expect(page.previousLesson?.part).toBe(10);
-    expect(page.nextLesson).toBeUndefined();
+    expect(page.nextLesson?.part).toBe(12);
     expect(root.querySelector('.reader-nav a[href="/math/abstract-algebra/group-theory-exercises"]')).not.toBeNull();
     expect(root.querySelector('app-kernel-comparison')).toBeNull();
   });
@@ -40,7 +85,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(root.querySelector('.ge-article')?.textContent).toContain('No solutions are shown');
     expect(root.querySelector('.ge-article math')).not.toBeNull();
     expect(page.previousLesson?.part).toBe(10);
-    expect(page.mathNotes.length).toBe(11);
+    expect(page.mathNotes.length).toBe(12);
     expect(root.querySelector('.reader-nav')?.textContent).not.toContain('undefined');
   });
 
@@ -51,7 +96,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const root=harness.routeNativeElement!;
     expect(page.groupTheoryPage).toBeTrue();
     expect(root.querySelector('main h1')?.textContent).toBe('Group Theory.');
-    expect(root.querySelectorAll('.course-contents a').length).toBe(11);
+    expect(root.querySelectorAll('.course-contents a').length).toBe(12);
     expect(root.querySelector('#group-practice')).not.toBeNull();
     expect(root.querySelector('#group-practice')?.nextElementSibling?.tagName).toBe('FOOTER');
     expect(root.querySelector('#algebra-lessons .tree a')).not.toBeNull();
@@ -148,7 +193,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const overview = harness.routeNativeElement!;
     expect(overview.querySelector('#algebra-contents')?.textContent).toBe('Contents');
     const entries = Array.from(overview.querySelectorAll('.course-contents a'));
-    expect(entries.length).toBe(11);
+    expect(entries.length).toBe(12);
     expect(entries.every(entry => entry.textContent!.includes('TL;DR:'))).toBeTrue();
     expect(entries[0].textContent).toContain('closure');
     expect(entries[3].getAttribute('href')).toBe('/math/abstract-algebra/subgroups');
@@ -158,11 +203,11 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(entries[7].getAttribute('href')).toBe('/math/abstract-algebra/homomorphisms');
   });
 
-  it('lists Parts 1 through 11 correctly and links between the real rendered lessons', async () => {
+  it('lists Parts 1 through 12 correctly and links between the real rendered lessons', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/math/abstract-algebra', NotebookComponent);
     const secondUrl = '/math/abstract-algebra/associativity-identity-inverses';
-    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(11);
+    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(12);
     expect(harness.routeNativeElement!.textContent).toContain('Part 2');
     const first = await harness.navigateByUrl(lessonUrl, NotebookComponent);
     expect(first.nextLesson?.path).toBe(secondUrl);
@@ -378,7 +423,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(harness.routeNativeElement!.querySelector('.coset-example')).toBeNull();
   });
 
-  for (const [label, url] of [['Part 11', '/math/abstract-algebra/isomorphisms'], ['the exercise set', '/math/abstract-algebra/group-theory-exercises'], ['the Algebra contents', '/math/abstract-algebra']]) {
+  for (const [label, url] of [['Part 12', '/math/abstract-algebra/first-isomorphism-theorem'], ['the exercise set', '/math/abstract-algebra/group-theory-exercises'], ['the Algebra contents', '/math/abstract-algebra']]) {
   it(`adapts ${label} to exact phone, tablet, and laptop widths without horizontal overflow`, async () => {
     const harness = await RouterTestingHarness.create();
     const page = await harness.navigateByUrl(url, NotebookComponent);

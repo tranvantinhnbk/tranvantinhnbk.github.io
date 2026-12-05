@@ -142,5 +142,17 @@
     "summary": "Pair two groups element by element and check whether their operations follow the same pattern.",
     "path": "/math/abstract-algebra/isomorphisms",
     "source": "../docs/content/drafts/abstract-algebra/session-11.md"
+  },
+  {
+    "approved": true,
+    "part": 12,
+    "slug": "first-isomorphism-theorem",
+    "title": "The first isomorphism theorem — constructing the proof",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Learning session",
+    "summary": "Construct a map from kernel cosets to reached outputs, then prove it is well defined, operation-preserving, and bijective.",
+    "path": "/math/abstract-algebra/first-isomorphism-theorem",
+    "source": "../docs/content/drafts/abstract-algebra/session-12.md"
   }
 ]
