@@ -154,5 +154,29 @@
     "summary": "Construct a map from kernel cosets to reached outputs, then prove it is well defined, operation-preserving, and bijective.",
     "path": "/math/abstract-algebra/first-isomorphism-theorem",
     "source": "../docs/content/drafts/abstract-algebra/session-12.md"
+  },
+  {
+    "approved": true,
+    "part": 13,
+    "slug": "permutation-groups",
+    "title": "Permutation groups — combining rearrangements",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Learning session",
+    "summary": "Build a group from reversible rearrangements of three objects and see why combining moves can depend on their order.",
+    "path": "/math/abstract-algebra/permutation-groups",
+    "source": "../docs/content/drafts/abstract-algebra/session-13.md"
+  },
+  {
+    "approved": true,
+    "part": 14,
+    "slug": "cycles-transpositions-and-alternating-groups",
+    "title": "Cycles and transpositions — writing permutations clearly",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Learning session",
+    "summary": "Read permutations as cycles, build them from swaps, and use even and odd swap counts to identify the alternating group.",
+    "path": "/math/abstract-algebra/cycles-transpositions-and-alternating-groups",
+    "source": "../docs/content/drafts/abstract-algebra/session-14.md"
   }
 ]

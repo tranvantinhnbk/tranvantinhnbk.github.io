@@ -1,5 +1,86 @@
 # General Engineering — Design brief
 
+## Part 14 implementation — accepted 2026-12-07
+
+The author's explicit ui-implement request approves conversion of the reviewed
+Part 14 Markdown into the accepted Math reader. Registered
+`/math/abstract-algebra/cycles-transpositions-and-alternating-groups` and marked
+the source approved for implementation. The lesson retains definition-first
+cycle notation, arrow tables, rightmost-first composition, disjoint cycles,
+inverses, swap decompositions, the parity proof, the alternating group/kernel
+connection, and six exercises. It uses the existing generated HTML and static
+math pipeline; no new renderer or dependency is needed.
+
+Sidebar and contents list fourteen lessons; Part 13 links to Part 14, which links
+back to Part 13. The dedicated Parts 1–10 practice checkpoint stays pinned to
+Part 10. Existing route definitions, profile assets, disclosure controls, and
+manual-only deployment policy are preserved.
+
+Validation: ten content tests, 28 isolated Chrome UI tests and five route tests
+pass; production build and `git diff --check` pass. The new reader test follows
+the Part 13 link, loads real Part 14 math/tables, checks the parity and alternating
+group sections and six exercises, and verifies active sidebar and previous/next
+navigation. Exact 390/768/1366 px browser frames cover Part 14 page overflow and
+sidebar controls alongside earlier pages. Both live route and generated asset
+return HTTP 200 on local port 4320. UI-review compared a separate headless Chrome
+laptop screenshot with the existing reader: no observed layout blockers. No
+physical-device or full screen-reader audit claimed. Existing Angular/CommonJS
+and size-budget warnings remain. No commit, push or deployment performed.
+
+## Part 13 implementation — accepted 2026-12-06
+
+The author's explicit ui-implement request approves conversion of the reviewed
+Part 13 Markdown into the existing Math reader. Registered
+`/math/abstract-algebra/permutation-groups`, retaining the accepted notebook
+layout and article pipeline. The lesson introduces permutations and composition,
+shows all six elements of S3 and both orders of two swaps in arrow tables, proves
+the four group conditions, and ends with five exercises. No new interactive
+renderer or dependency was added; diagrams remain readable HTML tables with
+typeset mathematics. Definitions, proofs and examples remain editable in
+`docs/content/drafts/abstract-algebra/session-13.md`.
+
+Sidebar and contents now list thirteen lessons, and Part 12 links forward to
+Part 13. The separate Parts 1–10 exercise checkpoint still links back to Part 10.
+Existing URLs, fragments, profile assets, disclosure behavior and manual-only
+deployment remain intact.
+
+Validation: ten content tests, 26 isolated Chrome UI tests and five route tests
+pass; production build and `git diff --check` pass. New checks navigate from the
+real Part 12 reader to the real generated Part 13, verify tables/typeset math and
+exercise rendering, ensure previous/next navigation and active sidebar identity,
+and confirm the Part 10 practice anchor. Exact 390/768/1366 px browser frames
+check page overflow and sidebar interactions for Part 13 as well as earlier
+screens. The live route and content asset return HTTP 200 on local port 4320.
+A separate headless Chrome laptop screenshot was visually reviewed using the
+ui-review checklist: the existing reading width, definition callout and notebook
+navigation are retained with no observed blockers. No physical-device or full
+screen-reader audit claimed. Existing Angular/CommonJS and size-budget warnings
+remain. No commit, push or deployment performed.
+
+## Group Theory disclosure — accepted and implemented 2026-12-06
+
+The author requested an expandable/collapsible Group Theory section. Reused the
+accepted Abstract Algebra disclosure pattern: a separate 44px native button next
+to the Group Theory page link, with an independent expanded state, accessible
+label, `aria-expanded` and `aria-controls`. The nested lessons and practice set
+hide together; the Group Theory link remains available. Search expands both
+levels to reveal results. No article, lesson numbering or route changed.
+
+Validation: 24 isolated headless Chrome UI tests and five route tests pass;
+production build and `git diff --check` pass. Browser frames at 390/768/1366 px
+verify the new control's minimum size, actual hidden/visible state and page
+overflow. A focused test covers independent collapse, reopening, search recovery
+and navigation with the section closed. UI-review found no blockers against the
+existing pattern; native button semantics and existing focus styling are retained.
+No manual screen-reader or physical-device review was performed. Existing
+deprecation/CommonJS and size warnings remain, and passing UI runs still log
+webpack-dev-middleware premature-close messages. The local Group Theory route
+responds HTTP 200 on port 4320. No commit, push or deployment performed.
+
+Proposed next lesson (content discussion only): Part 13, permutation groups,
+starting with rearrangements of three objects, composition, identity, inverses
+and a concrete example where composition order matters. Not published as a lesson.
+
 Status: approved blog/Profile separation and Math reader implemented locally. Production build and focused content, route, and browser-frame UI checks pass as of 2026-11-21; manual visual/accessibility checks and deployment remain separate.
 
 ## Purpose

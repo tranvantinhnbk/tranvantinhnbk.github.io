@@ -22,6 +22,7 @@ export class NotebookComponent implements AfterViewInit {
   query = '';
   menuOpen = false;
   algebraExpanded = true;
+  groupTheoryExpanded = true;
   page = 'home';
   slug = '';
   loading = false;
@@ -126,7 +127,10 @@ export class NotebookComponent implements AfterViewInit {
   bySubject(subject: string) { return this.filteredNotes.filter(note => note.subject === subject); }
   setQuery(value: string) {
     this.query = value;
-    if (value.trim()) this.algebraExpanded = true;
+    if (value.trim()) {
+      this.algebraExpanded = true;
+      this.groupTheoryExpanded = true;
+    }
   }
   openNote() { this.menuOpen = false; }
   skipToContent(event: Event) { event.preventDefault(); this.content?.nativeElement.focus(); }
