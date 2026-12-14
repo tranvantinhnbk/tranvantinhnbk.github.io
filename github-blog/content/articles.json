@@ -178,5 +178,17 @@
     "summary": "Read permutations as cycles, build them from swaps, and use even and odd swap counts to identify the alternating group.",
     "path": "/math/abstract-algebra/cycles-transpositions-and-alternating-groups",
     "source": "../docs/content/drafts/abstract-algebra/session-14.md"
+  },
+  {
+    "approved": true,
+    "part": 15,
+    "slug": "dihedral-groups",
+    "title": "Dihedral groups — rotations and reflections",
+    "subject": "Mathematics",
+    "section": "Abstract Algebra / Group Theory",
+    "kind": "Learning session",
+    "summary": "Build the eight symmetries of a square from a rotation and a reflection, and see geometrically why their order matters.",
+    "path": "/math/abstract-algebra/dihedral-groups",
+    "source": "../docs/content/drafts/abstract-algebra/session-15.md"
   }
 ]

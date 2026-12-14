@@ -1,0 +1,65 @@
+<div id="square-srs-lesson">
+  <style>
+    #square-srs-lesson { color:var(--foreground); }
+    #square-srs-lesson .motion-stage { position:relative; width:100%; max-width:300px; aspect-ratio:1; margin:0 auto; }
+    #square-srs-lesson .outline { position:absolute; left:20%; top:20%; width:60%; height:60%; border:2px solid var(--border); }
+    #square-srs-lesson .axis { position:absolute; left:50%; top:10%; height:80%; border-left:1px dashed var(--muted-foreground); opacity:0; }
+    #square-srs-lesson .axis.visible { opacity:1; }
+    #square-srs-lesson .corner { position:absolute; transform:translate(-50%,-50%); width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:var(--secondary); color:var(--secondary-foreground); transition:left .6s ease,top .6s ease; }
+    #square-srs-lesson .tracked { background:color-mix(in srgb, var(--viz-series-1) 30%, var(--background)); color:var(--foreground); }
+    #square-srs-lesson .position { position:absolute; transform:translate(-50%,-50%); color:var(--muted-foreground); white-space:nowrap; }
+    #square-srs-lesson .status { margin-top:calc(var(--font-size-base)*1); }
+    #square-srs-lesson .trace { margin-bottom:calc(var(--font-size-base)*1); }
+    @media(prefers-reduced-motion:reduce) { #square-srs-lesson .corner { transition:none; } }
+  </style>
+  <div class="viz-controls" aria-label="Motion steps">
+    <button class="btn" type="button" data-step="0" aria-pressed="true">Start</button>
+    <button class="btn" type="button" data-step="1" aria-pressed="false">1. Reflect s</button>
+    <button class="btn" type="button" data-step="2" aria-pressed="false">2. Rotate r ↻</button>
+    <button class="btn" type="button" data-step="3" aria-pressed="false">3. Reflect s</button>
+    <button class="btn" type="button" data-step="4" aria-pressed="false">Direct r⁻¹ ↺</button>
+  </div>
+  <div class="status" aria-live="polite">Start: corner 1 is at position 1.</div>
+  <div class="motion-stage" role="img" aria-label="Square with fixed numbered positions; highlighted corner 1 starts at the top left.">
+    <div class="outline" aria-hidden="true"></div>
+    <div class="axis" aria-hidden="true"></div>
+    <span class="position text-small" style="left:20%;top:7%">position 1</span>
+    <span class="position text-small" style="left:80%;top:7%">position 2</span>
+    <span class="position text-small" style="left:80%;top:93%">position 3</span>
+    <span class="position text-small" style="left:20%;top:93%">position 4</span>
+    <span class="corner tracked" data-corner="1" style="left:20%;top:20%">1</span>
+    <span class="corner" data-corner="2" style="left:80%;top:20%">2</span>
+    <span class="corner" data-corner="3" style="left:80%;top:80%">3</span>
+    <span class="corner" data-corner="4" style="left:20%;top:80%">4</span>
+  </div>
+  <div class="trace tabular-nums">Highlighted corner: 1</div>
+  <script>
+    (() => {
+      const root=document.getElementById('square-srs-lesson');
+      const positions=[[20,20],[80,20],[80,80],[20,80]];
+      const states=[[1,2,3,4],[2,1,4,3],[3,2,1,4],[4,1,2,3],[4,1,2,3]];
+      const captions=['Start: corner 1 is at position 1.','First s: reflect left ↔ right. Corner 1 moves to position 2.','Then r: rotate 90° clockwise. Corner 1 moves to position 3.','Last s: reflect left ↔ right. Corner 1 moves to position 4.','Direct r⁻¹: 90° counterclockwise from the start. Same final positions.'];
+      const traces=['1','1 → 2','1 → 2 → 3','1 → 2 → 3 → 4','1 → 4'];
+      const buttons=Array.from(root.querySelectorAll('[data-step]'));
+      function render(step) {
+        root.querySelectorAll('[data-corner]').forEach(node=>{
+          const destination=states[step][Number(node.dataset.corner)-1];
+          const [x,y]=positions[destination-1];
+          node.style.left=x+'%'; node.style.top=y+'%';
+        });
+        buttons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.step)===step)));
+        root.querySelector('.status').textContent=captions[step];
+        root.querySelector('.trace').textContent='Highlighted corner: '+traces[step];
+        root.querySelector('.axis').classList.toggle('visible',step===1||step===3);
+        root.querySelector('.motion-stage').setAttribute('aria-label',captions[step]+' Destinations of corners 1, 2, 3, 4: '+states[step].join(', ')+'.');
+      }
+      buttons.forEach(button=>button.addEventListener('click',()=>{
+        const step=Number(button.dataset.step);render(step);
+        if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{step,corner1Path:traces[step]},privateContent:null}).catch(()=>{});
+      }));
+      const restore=state=>{const step=state?.modelContent?.step;if(Number.isInteger(step)&&step>=0&&step<=4)render(step);};
+      restore(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals',event=>restore(event.detail?.globals?.widgetState));
+    })();
+  </script>
+</div>

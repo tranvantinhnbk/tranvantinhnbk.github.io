@@ -9,6 +9,33 @@ const lessonUrl = '/math/abstract-algebra/sets-operations-closure';
 describe('Implemented notebook reader and responsive navigation', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter(APP_ROUTES)] }));
 
+  it('opens Part 15 from Part 14 with square diagrams, symmetry tables and navigation', async () => {
+    const harness = await RouterTestingHarness.create();
+    const previous = await harness.navigateByUrl('/math/abstract-algebra/cycles-transpositions-and-alternating-groups', NotebookComponent);
+    await previous.loadNote(); harness.detectChanges();
+    const path = '/math/abstract-algebra/dihedral-groups';
+    const link = harness.routeNativeElement!.querySelector(`.reader-nav a[href="${path}"]`) as HTMLAnchorElement;
+    expect(link).not.toBeNull();
+    link.click(); await harness.fixture.whenStable();
+    const page = harness.routeDebugElement!.componentInstance as NotebookComponent;
+    await page.loadNote(); harness.detectChanges();
+    const root = harness.routeNativeElement!;
+    expect(page.error).toBeFalse();
+    expect(page.currentNote?.part).toBe(15);
+    expect(page.previousLesson?.part).toBe(14);
+    expect(page.nextLesson).toBeUndefined();
+    expect(root.querySelector('article h1')?.textContent).toContain('Dihedral groups');
+    expect(root.querySelector('.ge-article math')).not.toBeNull();
+    expect(root.querySelectorAll('.ge-article pre').length).toBe(2);
+    const headings = Array.from(root.querySelectorAll('.ge-article h2')).map(h => h.textContent);
+    expect(headings).toContain('The key relation: a mirror reverses a rotation');
+    const tables = Array.from(root.querySelectorAll('.ge-article table'));
+    expect(tables.some(table => table.querySelectorAll('tbody tr').length === 8)).toBeTrue();
+    expect(Array.from(root.querySelectorAll('.ge-article ol')).at(-1)!.children.length).toBe(6);
+    expect(root.querySelector('#group-theory-lessons .active')?.textContent).toContain('Part 15');
+    expect(root.querySelector('.reader-nav a[href="/math/abstract-algebra/cycles-transpositions-and-alternating-groups"]')).not.toBeNull();
+  });
+
   it('opens Part 14 from Part 13 with real cycle notation, parity proof and exercises', async () => {
     const harness = await RouterTestingHarness.create();
     const previous = await harness.navigateByUrl('/math/abstract-algebra/permutation-groups', NotebookComponent);
@@ -23,7 +50,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(page.error).toBeFalse();
     expect(page.currentNote?.part).toBe(14);
     expect(page.previousLesson?.part).toBe(13);
-    expect(page.nextLesson).toBeUndefined();
+    expect(page.nextLesson?.part).toBe(15);
     expect(root.querySelector('article h1')?.textContent).toContain('Cycles and transpositions');
     expect(root.querySelector('.ge-article math')).not.toBeNull();
     const headings = Array.from(root.querySelectorAll('.ge-article h2, .ge-article h3')).map(h => h.textContent);
@@ -137,7 +164,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(root.querySelector('.ge-article')?.textContent).toContain('No solutions are shown');
     expect(root.querySelector('.ge-article math')).not.toBeNull();
     expect(page.previousLesson?.part).toBe(10);
-    expect(page.mathNotes.length).toBe(14);
+    expect(page.mathNotes.length).toBe(15);
     expect(root.querySelector('.reader-nav')?.textContent).not.toContain('undefined');
   });
 
@@ -148,7 +175,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const root=harness.routeNativeElement!;
     expect(page.groupTheoryPage).toBeTrue();
     expect(root.querySelector('main h1')?.textContent).toBe('Group Theory.');
-    expect(root.querySelectorAll('.course-contents a').length).toBe(14);
+    expect(root.querySelectorAll('.course-contents a').length).toBe(15);
     expect(root.querySelector('#group-practice')).not.toBeNull();
     expect(root.querySelector('#group-practice')?.nextElementSibling?.tagName).toBe('FOOTER');
     expect(root.querySelector('#algebra-lessons .tree a')).not.toBeNull();
@@ -272,7 +299,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const overview = harness.routeNativeElement!;
     expect(overview.querySelector('#algebra-contents')?.textContent).toBe('Contents');
     const entries = Array.from(overview.querySelectorAll('.course-contents a'));
-    expect(entries.length).toBe(14);
+    expect(entries.length).toBe(15);
     expect(entries.every(entry => entry.textContent!.includes('TL;DR:'))).toBeTrue();
     expect(entries[0].textContent).toContain('closure');
     expect(entries[3].getAttribute('href')).toBe('/math/abstract-algebra/subgroups');
@@ -286,7 +313,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/math/abstract-algebra', NotebookComponent);
     const secondUrl = '/math/abstract-algebra/associativity-identity-inverses';
-    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(14);
+    expect(harness.routeNativeElement!.querySelectorAll('a.entry').length).toBe(15);
     expect(harness.routeNativeElement!.textContent).toContain('Part 2');
     const first = await harness.navigateByUrl(lessonUrl, NotebookComponent);
     expect(first.nextLesson?.path).toBe(secondUrl);
@@ -502,7 +529,7 @@ describe('Implemented notebook reader and responsive navigation', () => {
     expect(harness.routeNativeElement!.querySelector('.coset-example')).toBeNull();
   });
 
-  for (const [label, url] of [['Part 14', '/math/abstract-algebra/cycles-transpositions-and-alternating-groups'], ['Part 13', '/math/abstract-algebra/permutation-groups'], ['Part 12', '/math/abstract-algebra/first-isomorphism-theorem'], ['the exercise set', '/math/abstract-algebra/group-theory-exercises'], ['the Algebra contents', '/math/abstract-algebra']]) {
+  for (const [label, url] of [['Part 15', '/math/abstract-algebra/dihedral-groups'], ['Part 14', '/math/abstract-algebra/cycles-transpositions-and-alternating-groups'], ['Part 13', '/math/abstract-algebra/permutation-groups'], ['Part 12', '/math/abstract-algebra/first-isomorphism-theorem'], ['the exercise set', '/math/abstract-algebra/group-theory-exercises'], ['the Algebra contents', '/math/abstract-algebra']]) {
   it(`adapts ${label} to exact phone, tablet, and laptop widths without horizontal overflow`, async () => {
     const harness = await RouterTestingHarness.create();
     const page = await harness.navigateByUrl(url, NotebookComponent);

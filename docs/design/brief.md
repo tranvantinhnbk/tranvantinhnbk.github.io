@@ -1,5 +1,40 @@
 # General Engineering — Design brief
 
+## Part 15 implementation — accepted 2026-12-10
+
+The author's explicit ui-implement request approves conversion of the displayed
+Part 15 lesson into the accepted Math reader. Registered
+`/math/abstract-algebra/dihedral-groups` and marked the Markdown source approved
+for implementation. Reused the established reading width, typography, definition
+callouts, build-time LaTeX typesetting, lazy article loading and navigation;
+no new renderer or dependency was needed. The lesson includes fixed corner
+numbering, square diagrams, all eight symmetries, composition order, the mirror
+relation, the group proof, the connection to S4 and six exercises.
+
+Sidebar and contents now list fifteen lessons. Part 14 links forward to Part 15,
+which links back to Part 14. The Parts 1–10 practice checkpoint remains pinned
+to Part 10. Route definitions, legacy profile URLs/fragments, public assets and
+manual-only deployment settings are unchanged.
+
+Validation: ten content checks (including malformed math and unsafe-input cases),
+30 isolated headless Chrome UI tests, five route compatibility tests, production
+build and `git diff --check` pass. Reader tests follow the Part 14 link, load real
+Part 15 math, diagrams, the eight-row symmetry table and exercises, and verify
+active sidebar and previous/next navigation. Exact browser-frame checks at
+390/768/1366 px cover page overflow and navigation controls. Initial checks found
+the generated diagram blocks overflowing at 390 and 768 px: generated HTML lacks
+Angular's component style attributes, so added globally scoped `.ge-article pre`
+styles to contain diagrams with local scrolling. The subsequent full UI run
+passes. Build retains existing builder/CommonJS and size-budget warnings.
+
+UI-review compared the implementation with the accepted math reader preview
+(`previews/math-reader-inline.html`): a rebuilt production-page laptop screenshot
+was visually inspected, including the diagrams, equations and tables, with no
+observed layout blockers. Phone/tablet evidence is automated browser-frame
+measurement, not physical-device or full accessibility review. Production route
+and generated asset both return HTTP 200 on loopback port 4321. No commit, push
+or deployment performed.
+
 ## Part 14 implementation — accepted 2026-12-07
 
 The author's explicit ui-implement request approves conversion of the reviewed
